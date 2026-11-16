@@ -10,7 +10,7 @@
 - Engagement yardstick: [engagement-priorities.md](engagement-priorities.md) (Rank **5**).
 - Host gate conflicts: [governing-priorities.md](../../kit/docs/ops/governing-priorities.md) ; skill `priorities-review`.
 - **Default recommend:** [Rank 1 — Cursor + shipped adapter](#rank-1--cursor--shipped-adapter-default).
-- **Model niches:** [Model tiering](#model-tiering-within-rank-1-2) (Auto / Claude Opus UX reasoning / Gemini draft / Grok 4.7 complex — host fill-in).
+- **Model niches:** [Model tiering](#model-tiering-within-rank-1-2) is a seller example. The host table ships empty.
 - **Criteria:** [Scorecard](#scorecard).
 - **Do not:** fat always-on rule dumps; cloud agents before owners exist; selling one vendor as the product.
 - **Observability:** session rules + skills should load [AGENTS.md stop allowlist](../../kit/AGENTS.md#agent-stop-allowlist); agents auto-run must/should — prefer transcripts that show skill/`check:railkit` use over “shall I?” prompts.
@@ -106,7 +106,7 @@ Scores are relative (1–5, higher is better for that criterion on a Railkit-sha
 
 ## Model tiering (within Rank 1–2)
 
-Manual model picker only (session rules cannot switch the chat model). Ask the human to switch when the niche mismatches. This matrix is a **starting preference** for Cursor-shaped hosts, not a Railkit product claim ([usp-moat.md](../marketing/usp-moat.md#do-not-claim)). Hosts replace names when their editor or vendor set differs. Kit mirror: [DOCUMENTATION-PRINCIPLES.md](../../kit/docs/DOCUMENTATION-PRINCIPLES.md#model-niches-host-fill-in).
+Manual model picker only (session rules cannot switch the chat model). The host template ships an empty table and does not ask anyone to switch until that host fills a row. This matrix is a **starting preference for the seller**, not a block copied into the host as orders ([usp-moat.md](../marketing/usp-moat.md#do-not-claim)). Kit mirror: [DOCUMENTATION-PRINCIPLES.md](../../kit/docs/DOCUMENTATION-PRINCIPLES.md#model-niches-host-fill-in).
 
 | Niche | Prefer (Cursor example) |
 |-------|-------------------------|

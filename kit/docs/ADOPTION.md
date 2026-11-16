@@ -74,7 +74,7 @@ Run architecture check against host code roots (`src/**`, or `apps`/`packages` â
 
 ### 5. Tribal â†’ code
 
-For each inventoried process: create script, contract, workflow, or skill, **or** record a dated queue item in the host ops index. Fail adopt only if there is no inventory.
+For each inventoried process: create script, contract, workflow, or skill, **or** record a dated queue item in [tribal-inventory.md](ops/tribal-inventory.md). Fail adopt only if there is no inventory.
 
 ### 6. On-contact win
 

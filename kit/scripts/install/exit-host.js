@@ -111,6 +111,12 @@ function exitHost(host, deps) {
     ? path.join(host, 'scripts')
     : path.join(host, 'scripts', 'railkit');
   patchOwnership(host, scriptsRoot);
+  const ownershipPath = path.join(scriptsRoot, 'documentation', 'documentation-ownership.json');
+  if (fs.existsSync(ownershipPath)) {
+    const cfg = JSON.parse(fs.readFileSync(ownershipPath, 'utf8'));
+    cfg.forbidPlaceholders = true;
+    fs.writeFileSync(ownershipPath, `${JSON.stringify(cfg, null, 2)}\n`);
+  }
   if (patchDocumentationBudgets) patchDocumentationBudgets(host, scriptsRoot);
   assertNative(host, walkFiles);
 }

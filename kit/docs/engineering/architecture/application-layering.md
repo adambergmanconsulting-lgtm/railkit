@@ -4,6 +4,7 @@
 
 ## Fast path (read first)
 
+- **Delete absent layers first.** The boundary table is a menu. Remove every row this host does not have, then follow only the rows that remain.
 - **Thin shells:** HTTP handlers / UI route files parse input, call domain, map response. No raw persistence in the shell.
 - **Domain owns writes:** one coordinator per concern for persistence ordering and side effects.
 - **Hot paths first:** high-frequency probes and list/shell APIs stay cheap; thorough checks stay rare or cached.

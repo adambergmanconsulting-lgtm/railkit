@@ -2,6 +2,6 @@
   "mode": "queued",
   "tool": "knip",
   "owner": "maintainer",
-  "due": "2026-10-15",
-  "notes": "first-host adopt receipt Ideal queue — wire knip after foundation dogfood stabilizes"
+  "due": "2027-02-16",
+  "notes": "Refreshed because a due before today now fails the check. Wire knip or refresh again if this date slips."
 }

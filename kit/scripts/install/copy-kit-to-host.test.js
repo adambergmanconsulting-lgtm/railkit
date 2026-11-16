@@ -122,6 +122,10 @@ test('trim-adopt removes the install manual from deciding homes', () => {
   );
   assert.equal(ownership.decidingHomes.includes('docs/00-QUICK-START.md'), false);
   assert.equal(ownership.decidingHomes.includes('docs/ADOPTION.md'), true);
+  assert.equal(ownership.forbidPlaceholders, true);
+  const rules = fs.readFileSync(path.join(host, '.cursorrules'), 'utf8');
+  assert.doesNotMatch(rules, /00-QUICK-START/);
+  assert.match(rules, /ADOPTION\.md/);
 
   const budgets = JSON.parse(
     fs.readFileSync(
@@ -200,4 +204,60 @@ test('exit cutover leaves a native host', () => {
   );
   assert.equal(ownership.decidingHomes.includes('docs/ADOPTION.md'), false);
   assert.equal(ownership.decidingHomes.includes('docs/00-QUICK-START.md'), false);
+  assert.equal(ownership.forbidPlaceholders, true);
+});
+
+test('keeps an existing doc and merges a Next.js agents block', () => {
+  const host = freshHost();
+  fs.mkdirSync(path.join(host, 'src'));
+  fs.writeFileSync(
+    path.join(host, 'AGENTS.md'),
+    '<!-- BEGIN:nextjs-agent-rules -->\nnext-only\n<!-- END:nextjs-agent-rules -->\n'
+  );
+  run(host);
+  const merged = fs.readFileSync(path.join(host, 'AGENTS.md'), 'utf8');
+  assert.match(merged, /# Code work entry/);
+  assert.match(merged, /next-only/);
+  assert.doesNotMatch(merged, /MAP\.md/);
+
+  fs.writeFileSync(path.join(host, 'docs/ADOPTION.md'), 'HOST SPECIALIZED\n');
+  run(host);
+  assert.equal(
+    fs.readFileSync(path.join(host, 'docs/ADOPTION.md'), 'utf8'),
+    'HOST SPECIALIZED\n'
+  );
+  assert.match(fs.readFileSync(path.join(host, 'AGENTS.md'), 'utf8'), /next-only/);
+});
+
+test('baselines ratchet ceilings from current source counts', () => {
+  const host = freshHost();
+  fs.mkdirSync(path.join(host, 'src'));
+  const body = Array.from({ length: 401 }, () => 'x').join('\n');
+  fs.writeFileSync(path.join(host, 'src', 'big.js'), body);
+  run(host);
+  const ratchet = JSON.parse(
+    fs.readFileSync(
+      path.join(host, 'scripts/railkit/architecture/architecture-ratchet.json'),
+      'utf8'
+    )
+  );
+  assert.equal(ratchet.maxFilesOverWarn, 1);
+  assert.equal(ratchet.maxLargestFileLines, 401);
+});
+
+test('default copy drops the hosting owner link and records the kit commit', () => {
+  const host = freshHost();
+  fs.mkdirSync(path.join(host, 'src'));
+  run(host);
+  const canonical = fs.readFileSync(path.join(host, 'docs/CANONICAL-SOURCES.md'), 'utf8');
+  assert.doesNotMatch(canonical, /infra\/contracts/);
+  const agents = fs.readFileSync(path.join(host, 'AGENTS.md'), 'utf8');
+  assert.doesNotMatch(agents, /MAP\.md/);
+  const stamp = JSON.parse(
+    fs.readFileSync(path.join(host, 'docs/ops/kit-version.json'), 'utf8')
+  );
+  assert.equal(typeof stamp.commit, 'string');
+  assert.match(stamp.installedAt, /^\d{4}-\d{2}-\d{2}$/);
+  const pr = fs.readFileSync(path.join(host, '.github/workflows/pr-checks.yml'), 'utf8');
+  assert.match(pr, /npm run test --if-present/);
 });

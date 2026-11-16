@@ -9,8 +9,8 @@
 1. Run `node kit/scripts/install/copy-kit-to-host.js --target <hostDir>` (or copy per [What to copy](#what-to-copy)). Default packs are `core,ui,fit`.
 2. Point the host intent router at these rows. Use [templates/host-readme-stub.md](../templates/host-readme-stub.md). Do not keep the framework folder's own `README.md` (it links seller docs).
 3. Confirm `architecture-budgets.json` `roots`. The script sets `["src"]` when `src/` exists, or `["apps","packages"]` when both exist. Otherwise set roots by hand ([code-quality-and-refactor.md](ops/code-quality-and-refactor.md#architecture-roots-examples)).
-4. Wire `package.json` check scripts to the installed script paths. Then follow [ADOPTION.md](ADOPTION.md).
-5. Rank **7:** wire `check:unused-export` (`queued` with owner+due, or the host's unused-export tool) when Rank **1** and **2** hold. It is not part of the foundation umbrella until you choose.
+4. Wire `package.json` check scripts to the installed script paths. Then follow [ADOPTION.md](ADOPTION.md). The script keeps files that already exist (`--force` overwrites). It writes `docs/ops/kit-version.json` with the framework commit. When `architecture-ratchet.json` is still the default, it sets ceilings from the current file counts and does not raise a ceiling you already changed.
+5. Rank **7:** wire `check:unused-export` (`queued` with owner+due, or the host's unused-export tool) when Rank **1** and **2** hold. It is not part of the foundation umbrella until you choose. A queued due before today fails that command.
 6. When the engagement ends, from the framework checkout run the same script with `--exit`. That cutover is [ADOPTION.md](ADOPTION.md#exit-cutover).
 
 ## What to copy
@@ -31,7 +31,7 @@
 
 Links that point outside the framework are rewritten to the framework repository on copy. Nested script links point at `scripts/railkit/`. Do not copy a seller `project/` tree or the framework `README.md` as the host product hub.
 
-Pull requests: [templates/pr-checks.yml](../templates/pr-checks.yml) (the install script copies it when `.github/workflows/` is empty). It runs `npm test` and `npm run check:railkit` on `pull_request` only. If the default-branch deploy workflow already runs those commands, do not add a second push job.
+Pull requests: [templates/pr-checks.yml](../templates/pr-checks.yml) (the install script copies it when `.github/workflows/` is empty). It runs `npm run test --if-present` and `npm run check:railkit` on `pull_request` only. A host with no test script still passes that step. If the default-branch deploy workflow already runs those commands, do not add a second push job.
 
 ```bash
 node kit/scripts/install/copy-kit-to-host.js --target <hostDir> --packs core,ui,fit,hosting

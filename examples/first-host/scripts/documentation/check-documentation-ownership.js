@@ -50,6 +50,14 @@ for (const rel of cfg.decidingHomes || []) {
   if (n > max) {
     errors.push(`${rel}: Fast path has ${n} non-empty lines > ${max}`);
   }
+  if (cfg.forbidPlaceholders) {
+    const hits = [];
+    if (/\bTODO\b\s*:/.test(text)) hits.push('TODO:');
+    if (/_\([^)\n]*\)_/.test(text)) hits.push('_(...)_');
+    if (hits.length) {
+      errors.push(`${rel}: leftover placeholder (${hits.join(', ')})`);
+    }
+  }
 }
 
 const canonicalRel = cfg.canonicalTaskTable || 'docs/CANONICAL-SOURCES.md';

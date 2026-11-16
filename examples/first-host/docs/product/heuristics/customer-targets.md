@@ -14,7 +14,7 @@ One row is required before fit-review. Do not invent Free / Paid / Team segments
 
 | Who uses this | Primary job | Not this |
 |---------------|-------------|----------|
-| _(name the person)_ | _(one job)_ | _(who this product is not for)_ |
+| Demo reader | See a short catalog with a quality band | A production storefront |
 
 ## App core (index)
 

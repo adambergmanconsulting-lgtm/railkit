@@ -15,6 +15,6 @@
     "check:editor-rules": "node adapters/cursor/check-always-on-rules.js --rules adapters/cursor/rules",
     "check:railkit": "node packs/js/check-umbrella.js && npm run check:editor-rules",
     "install:host": "node scripts/install/copy-kit-to-host.js",
-    "test": "node --test scripts/install/copy-kit-to-host.test.js"
+    "test": "node --test scripts/install/copy-kit-to-host.test.js packs/js/unused-export/check-unused-export.test.js"
   }
 }

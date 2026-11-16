@@ -21,5 +21,5 @@
 
 | Concept | Locked label | Avoid |
 |---------|--------------|-------|
-| TODO primary list | _(host)_ | _(aliases)_ |
-| TODO settings area | _(host)_ | _(aliases)_ |
+| Catalog list | Catalog | Inventory, library |
+| Quality summary | Quality band | Grade, tier |

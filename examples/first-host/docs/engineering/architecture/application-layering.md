@@ -38,6 +38,7 @@ Remove a boundary row when this host has no such layer. A static site deletes th
 
 | Host layer | Folder |
 |------------|--------|
-| _(name)_ | _(path)_ |
+| Shell | `src/app.js` |
+| Domain | `src/catalog.js`, `src/metrics.js` |
 
 Name both shells when admin and end-user diverge. They are minor domains, not two owners for one rule.

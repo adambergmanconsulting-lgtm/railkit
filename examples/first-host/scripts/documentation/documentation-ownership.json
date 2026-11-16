@@ -15,5 +15,6 @@
     "docs/product/heuristics/customer-targets.md"
   ],
   "fastPathMaxNonEmptyLines": 25,
-  "canonicalTaskTable": "docs/CANONICAL-SOURCES.md"
+  "canonicalTaskTable": "docs/CANONICAL-SOURCES.md",
+  "forbidPlaceholders": true
 }

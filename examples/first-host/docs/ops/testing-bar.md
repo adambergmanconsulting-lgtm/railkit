@@ -48,8 +48,8 @@ Rank **2** says execution truth is code **and** a checkable trail. Without tests
 | Item | Host value |
 |------|------------|
 | Unit command | `npm run test:catalog` |
-| E2e command | _(none yet)_ |
-| Preferred harness owner (how) | _(promote suite grammar doc when Spec-style harness lands)_ |
+| E2e command | None |
+| Preferred harness owner (how) | This file, Host fill-in. Extend `scripts/test-catalog.js`. |
 | Preferred harness (one line) | Catalog seam tests via `scripts/test-catalog.js`; extend existing |
 | When e2e is mandatory vs optional | Optional until e2e harness exists (Rank 7 queue) |
 | Quarantine / skip policy | No silent permanent skip |

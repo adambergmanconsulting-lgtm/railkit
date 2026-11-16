@@ -72,7 +72,9 @@ function main() {
     console.error(failures.join('\n'));
     process.exit(1);
   }
-  console.log(`editor rules: ${always.length} always-on, cap ${MAX_ALWAYS_ON}`);
+  console.log(
+    `editor rules: ${always.length} always-on (cap ${MAX_ALWAYS_ON}), ${files.length - always.length} on-demand`
+  );
 }
 
 main();

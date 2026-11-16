@@ -90,16 +90,13 @@ Pick one intent from [README.md](../README.md#start-here-by-intent). Name the ta
 
 ### Model niches (host fill-in)
 
-Manual picker only (rules cannot switch the chat model). Ask the human to switch when the niche mismatches. Replace vendor names to match the host editor. Starting Cursor-shaped example (edit in place; do not treat as a product claim):
+Manual picker only (rules cannot switch the chat model). Leave this table empty until the host has chosen. An empty Prefer cell means do not ask anyone to switch models.
 
 | Niche | Prefer |
 |-------|--------|
-| **Default** (implement, fix, wire approved copy/UX, CI, ordinary reviews) | Cursor **Auto** |
-| **UX & human psychology** (mental models, cognitive load, trust/anxiety, user flow critique — reasoning only, not code implementation) | **Claude Opus** |
-| **Human-facing draft** (UI microcopy, SEO/meta, pitch, marketing prose) | **Gemini** |
-| **Complex** (hard multi-seam design, deep debug, dense architecture) | **Grok 4.7** |
+| | |
 
-Reason about UX or draft copy on the niche model first; return to default (**Auto**) to implement. When the host has a public-copy draft surface, open that file only for those string edits ([code-quality-and-refactor.md](ops/code-quality-and-refactor.md#draftable-user-facing-copy)).
+When the host has a public-copy draft surface, open that file only for those string edits ([code-quality-and-refactor.md](ops/code-quality-and-refactor.md#draftable-user-facing-copy)).
 
 ### Review situating (token bar)
 

@@ -93,7 +93,7 @@ In `architecture-budgets.json` (next to the architecture check scripts):
 | Shared API error shaping | One helper module |
 | Feature constants / copy | One owner module each |
 | Public / SEO / pitch draft strings (when host iterates them) | One draft surface ([Draftable user-facing copy](#draftable-user-facing-copy)); thin re-exports |
-| _(host row)_ | _(delete rows for layers this host does not have)_ |
+| Catalog, metrics, shell | `src/catalog.js`, `src/metrics.js`, `src/app.js` |
 
 ## Size ratchets, breakpoints, and cost
 

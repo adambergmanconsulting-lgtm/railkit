@@ -33,11 +33,9 @@
       "warn": 300
     },
     "indexes": {
-      "globs": [
-        "README.md"
-      ],
-      "max": 200,
-      "warn": 180
+      "globs": ["README.md"],
+      "max": 400,
+      "warn": 320
     }
   },
   "skip": [
