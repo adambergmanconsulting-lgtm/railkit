@@ -39,7 +39,7 @@
 
 ## Link 3 — Actor-agnostic
 
-**Hold:** Thin `.cursor/` adapter points at `agents/skills/`; same `check:railkit` locally and in CI; session rules load [AGENTS.md stop allowlist](../../AGENTS.md#agent-stop-allowlist). Actor-agnostic means same rules for humans and agents.
+**Hold:** Thin `.cursor/` adapter points at `agents/skills/`; same `check:quality` locally and in CI; session rules load [AGENTS.md stop allowlist](../../AGENTS.md#agent-stop-allowlist). Actor-agnostic means same rules for humans and agents.
 
 **Move:** Agents auto-run must/should; humans decide Prefer/Avoid forks (e.g. admin vs end-user chrome).
 

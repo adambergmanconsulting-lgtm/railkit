@@ -61,12 +61,9 @@ function rewriteLinks(text, kitRel, skippedKitRels, scriptsLayout, github) {
     const resolved = path.posix.normalize(
       path.posix.join(path.posix.dirname(kitRel), pathPart)
     );
-    if (
-      scriptsLayout === 'railkit' &&
-      resolved.startsWith('packs/js/') &&
-      !kitRel.startsWith('packs/js/')
-    ) {
-      const target = `scripts/railkit/${resolved.slice('packs/js/'.length)}`;
+    if (resolved.startsWith('packs/js/') && !kitRel.startsWith('packs/js/')) {
+      const prefix = scriptsLayout === 'railkit' ? 'scripts/railkit/' : 'scripts/';
+      const target = `${prefix}${resolved.slice('packs/js/'.length)}`;
       const rel = path.posix.relative(path.posix.dirname(kitRel), target);
       return `[${label}](${rel}${hash})`;
     }

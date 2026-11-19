@@ -1,23 +1,10 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
-
-const script = path.join(__dirname, 'copy-kit-to-host.js');
-
-function freshHost() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), 'railkit-host-'));
-}
-
-function run(host, extra = []) {
-  execFileSync(process.execPath, [script, '--target', host, ...extra], {
-    stdio: 'pipe',
-  });
-}
+const { freshHost, run } = require('./copy-kit-host-fixture');
 
 test('default copy is core profile: governing docs without ui/fit, map, rank-chain, hosting', () => {
   const host = freshHost();
@@ -53,7 +40,7 @@ test('default copy is core profile: governing docs without ui/fit, map, rank-cha
 
   const budgets = JSON.parse(
     fs.readFileSync(
-      path.join(host, 'scripts/railkit/architecture/architecture-budgets.json'),
+      path.join(host, 'scripts/architecture/architecture-budgets.json'),
       'utf8'
     )
   );
@@ -78,6 +65,15 @@ test('default copy is core profile: governing docs without ui/fit, map, rank-cha
   assert.match(profile, /core:/);
   assert.match(profile, /Has UI\? \| no/);
 
+  const note = fs.readFileSync(path.join(host, 'docs/ops/working-agreements-note.md'), 'utf8');
+  assert.match(note, /Working agreements/);
+  assert.match(note, /check:quality/);
+  assert.match(note, /Railkit/);
+
+  const quick = fs.readFileSync(path.join(host, 'docs/00-QUICK-START.md'), 'utf8');
+  assert.doesNotMatch(quick, /check:railkit/);
+  assert.match(quick, /check:quality/);
+
   const integrations = fs.readFileSync(
     path.join(host, 'docs/ops/integrations-as-code.md'),
     'utf8'
@@ -86,14 +82,14 @@ test('default copy is core profile: governing docs without ui/fit, map, rank-cha
   assert.doesNotMatch(integrations, /example-hosting-contract\.json/);
 
   const ciFlow = fs.readFileSync(path.join(host, 'docs/ops/ci-flow.md'), 'utf8');
-  assert.match(ciFlow, /scripts\/railkit\/ci\/README\.md/);
+  assert.match(ciFlow, /scripts\/ci\/README\.md/);
 
-  const scriptsReadme = fs.readFileSync(path.join(host, 'scripts/railkit/README.md'), 'utf8');
+  const scriptsReadme = fs.readFileSync(path.join(host, 'scripts/README.md'), 'utf8');
   assert.equal(scriptsReadme.includes('first-host-checks.yml'), false);
 
   const docBudgets = JSON.parse(
     fs.readFileSync(
-      path.join(host, 'scripts/railkit/documentation/documentation-budgets.json'),
+      path.join(host, 'scripts/documentation/documentation-budgets.json'),
       'utf8'
     )
   );
@@ -105,6 +101,7 @@ test('default copy is core profile: governing docs without ui/fit, map, rank-cha
     'utf8'
   );
   assert.match(prChecks, /pull_request/);
+  assert.match(prChecks, /check:quality/);
   assert.doesNotMatch(prChecks, /^  push:/m);
 });
 
@@ -155,7 +152,7 @@ test('trim-adopt removes the install manual from deciding homes', () => {
   assert.equal(fs.existsSync(path.join(host, 'docs/ops/adopt-receipt.md')), true);
   const ownership = JSON.parse(
     fs.readFileSync(
-      path.join(host, 'scripts/railkit/documentation/documentation-ownership.json'),
+      path.join(host, 'scripts/documentation/documentation-ownership.json'),
       'utf8'
     )
   );
@@ -168,82 +165,11 @@ test('trim-adopt removes the install manual from deciding homes', () => {
 
   const budgets = JSON.parse(
     fs.readFileSync(
-      path.join(host, 'scripts/railkit/architecture/architecture-budgets.json'),
+      path.join(host, 'scripts/architecture/architecture-budgets.json'),
       'utf8'
     )
   );
   assert.deepEqual(budgets.roots, ['apps', 'packages']);
-});
-
-test('default copy does not use the product name', () => {
-  const host = freshHost();
-  run(host);
-  const hits = [];
-  const walk = (dir) => {
-    for (const name of fs.readdirSync(dir)) {
-      const abs = path.join(dir, name);
-      if (fs.statSync(abs).isDirectory()) {
-        walk(abs);
-        continue;
-      }
-      const text = fs.readFileSync(abs, 'utf8');
-      if (text.includes('Railkit')) hits.push(path.relative(host, abs));
-    }
-  };
-  walk(host);
-  assert.deepEqual(hits, []);
-});
-
-test('normalize cutover leaves a native host', () => {
-  const host = freshHost();
-  fs.mkdirSync(path.join(host, 'src'));
-  run(host);
-  fs.writeFileSync(
-    path.join(host, 'package.json'),
-    `${JSON.stringify(
-      {
-        name: 'sample-host',
-        scripts: {
-          'check:documentation':
-            'node scripts/railkit/documentation/check-documentation.js',
-          'check:railkit': 'node scripts/railkit/check-umbrella.js',
-        },
-      },
-      null,
-      2
-    )}\n`
-  );
-  fs.writeFileSync(
-    path.join(host, 'docs/ops/rank7-dated-queue.md'),
-    '# legacy queue\n'
-  );
-  run(host, ['--exit']);
-
-  assert.equal(fs.existsSync(path.join(host, 'docs/ADOPTION.md')), false);
-  assert.equal(fs.existsSync(path.join(host, 'docs/00-QUICK-START.md')), false);
-  assert.equal(fs.existsSync(path.join(host, 'scripts/railkit')), false);
-  assert.equal(fs.existsSync(path.join(host, 'agents/skills/adopt.md')), false);
-  assert.equal(
-    fs.existsSync(path.join(host, 'scripts/documentation/check-documentation.js')),
-    true
-  );
-  assert.equal(fs.existsSync(path.join(host, 'docs/ops/deferred-checks.md')), true);
-  assert.equal(fs.existsSync(path.join(host, 'docs/ops/rank7-dated-queue.md')), false);
-
-  const pkg = JSON.parse(fs.readFileSync(path.join(host, 'package.json'), 'utf8'));
-  assert.equal(pkg.scripts['check:railkit'], undefined);
-  assert.match(pkg.scripts['check:quality'], /check-umbrella\.js/);
-  assert.match(pkg.scripts['check:documentation'], /scripts\/documentation\//);
-
-  const ownership = JSON.parse(
-    fs.readFileSync(
-      path.join(host, 'scripts/documentation/documentation-ownership.json'),
-      'utf8'
-    )
-  );
-  assert.equal(ownership.decidingHomes.includes('docs/ADOPTION.md'), false);
-  assert.equal(ownership.decidingHomes.includes('docs/00-QUICK-START.md'), false);
-  assert.equal(ownership.forbidPlaceholders, true);
 });
 
 test('keeps an existing doc and merges a Next.js agents block', () => {
@@ -276,27 +202,10 @@ test('baselines ratchet ceilings from current source counts', () => {
   run(host);
   const ratchet = JSON.parse(
     fs.readFileSync(
-      path.join(host, 'scripts/railkit/architecture/architecture-ratchet.json'),
+      path.join(host, 'scripts/architecture/architecture-ratchet.json'),
       'utf8'
     )
   );
   assert.equal(ratchet.maxFilesOverWarn, 1);
   assert.equal(ratchet.maxLargestFileLines, 401);
-});
-
-test('default copy drops the hosting owner link and records the kit commit', () => {
-  const host = freshHost();
-  fs.mkdirSync(path.join(host, 'src'));
-  run(host);
-  const canonical = fs.readFileSync(path.join(host, 'docs/CANONICAL-SOURCES.md'), 'utf8');
-  assert.doesNotMatch(canonical, /infra\/contracts/);
-  const agents = fs.readFileSync(path.join(host, 'AGENTS.md'), 'utf8');
-  assert.doesNotMatch(agents, /MAP\.md/);
-  const stamp = JSON.parse(
-    fs.readFileSync(path.join(host, 'docs/ops/kit-version.json'), 'utf8')
-  );
-  assert.equal(typeof stamp.commit, 'string');
-  assert.match(stamp.installedAt, /^\d{4}-\d{2}-\d{2}$/);
-  const pr = fs.readFileSync(path.join(host, '.github/workflows/pr-checks.yml'), 'utf8');
-  assert.match(pr, /npm run test --if-present/);
 });

@@ -146,4 +146,4 @@ The JS pack command names are below. Other stacks use the host's equivalent chec
 | Line budgets | `check:documentation` |
 | Fast path + one owner per Open cell | `check:documentation:ownership` |
 
-Budgets: [`documentation-budgets.json`](../packs/js/documentation/documentation-budgets.json).
+Budgets: [`documentation-budgets.json`](../scripts/documentation/documentation-budgets.json).

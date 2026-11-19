@@ -1,6 +1,5 @@
 'use strict';
 
-const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { writeRepoProfile: writeRepoProfileFile } = require('./pack-intents');
@@ -9,6 +8,7 @@ const {
   hostRelToKitRel,
   rewriteLinks: rewriteLinksFn,
 } = require('./link-rewrite');
+const hostNative = require('./host-native');
 
 function createInstaller(ctx) {
   const {
@@ -212,41 +212,17 @@ function baselineRatchet(host, scriptsDest, previous) {
   fs.writeFileSync(ratchetPath, `${JSON.stringify(ratchet, null, 2)}\n`);
 }
 
-function writeKitVersion(host) {
-  let commit = 'unknown';
-  try {
-    commit = execFileSync('git', ['rev-parse', 'HEAD'], {
-      cwd: kitRoot,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim();
-  } catch {
-    commit = 'unknown';
-  }
-  const dest = path.join(host, 'docs', 'ops', 'kit-version.json');
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
-  const stamp = { commit, installedAt: new Date().toISOString().slice(0, 10) };
-  fs.writeFileSync(dest, `${JSON.stringify(stamp, null, 2)}\n`);
+function rewriteHostNativeNames(host, scriptsLayout) {
+  return hostNative.rewriteHostNativeNames(host, scriptsLayout, { walkFiles, installState });
+}
+
+function writeWorkingAgreementsNote(host) {
+  return hostNative.writeWorkingAgreementsNote(host, { kitRoot, GITHUB, installState });
 }
 
 function dropAbsentHostingLink(host, packs) {
-  if (packs.has('hosting')) return;
-  const canonical = path.join(host, 'docs', 'CANONICAL-SOURCES.md');
-  if (!fs.existsSync(canonical)) return;
-  if (installState.kept.includes('docs/CANONICAL-SOURCES.md')) return;
-  const text = fs.readFileSync(canonical, 'utf8');
-  const next = text
-    .replace(
-      /\[integrations-as-code\.md\]\(([^)]+)\) \+ \[`infra\/contracts\/`\]\([^)]+\)/g,
-      '[integrations-as-code.md]($1)'
-    )
-    .replace(
-      /\[integrations-as-code\.md\]\(([^)]+)\) \+ `infra\/contracts\/`/g,
-      '[integrations-as-code.md]($1)'
-    );
-  if (next !== text) fs.writeFileSync(canonical, next);
+  return hostNative.dropAbsentHostingLink(host, packs, { installState });
 }
-
 
 function writeRepoProfile(host, packs, profile) {
   writeRepoProfileFile(host, packs, profile, {
@@ -268,7 +244,8 @@ function writeRepoProfile(host, packs, profile) {
     installAgentsMd,
     readJsonIfExists,
     baselineRatchet,
-    writeKitVersion,
+    rewriteHostNativeNames,
+    writeWorkingAgreementsNote,
     dropAbsentHostingLink,
     writeRepoProfile,
   };

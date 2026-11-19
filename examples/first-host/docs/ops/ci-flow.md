@@ -14,7 +14,7 @@
 
 | Stage | Role |
 |-------|------|
-| **Editor / pre-commit (optional)** | Fast lint or staged checks; wire later ([ci/README.md](../../packs/js/ci/README.md)) |
+| **Editor / pre-commit (optional)** | Fast lint or staged checks; wire later ([ci/README.md](../../scripts/ci/README.md)) |
 | **Local checks** | Doc ownership + file-size ratchets (budgets that only get stricter) first; unused-export via `check:unused-export` as Rank **7** on the same umbrella when ready |
 | **CI workflow** | Clean-room confirmation of the same scripts |
 | **Release** | Host script/workflow + [Debt pressure](#debt-pressure-rank-4--5); skill `release` |

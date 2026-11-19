@@ -1,6 +1,6 @@
 # Host product (replace after install)
 
-**Working agreements installed.** Specialize this file for the host product.
+**Working agreements installed.** Specialize this file for the host product. Attribution: [docs/ops/working-agreements-note.md](docs/ops/working-agreements-note.md).
 
 ## Start here by intent
 
@@ -17,7 +17,7 @@
 ## Checks
 
 ```bash
-npm run check:railkit
+npm run check:quality
 ```
 
-The install umbrella name is `check:railkit`. Normalize (`--normalize`) renames it to `check:quality`. JS pack resume: `CHECK_FROM=documentation|ownership|architecture|ratchet`.
+Umbrella name is `check:quality`. JS pack resume: `CHECK_FROM=documentation|ownership|architecture|ratchet`.

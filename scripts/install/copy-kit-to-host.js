@@ -79,7 +79,8 @@ function main() {
     installAgentsMd,
     readJsonIfExists,
     baselineRatchet,
-    writeKitVersion,
+    rewriteHostNativeNames,
+    writeWorkingAgreementsNote,
     dropAbsentHostingLink,
     writeRepoProfile,
   } = createInstaller({
@@ -152,6 +153,7 @@ function main() {
 
   const skipped = prunePacks(host, args.packs);
   rewriteTree(host, args.scriptsLayout, skipped);
+  rewriteHostNativeNames(host, args.scriptsLayout);
   dropAbsentHostingLink(host, args.packs);
   writeRepoProfile(host, args.packs, args.profile);
   patchScriptsReadme(scriptsDest);
@@ -161,7 +163,7 @@ function main() {
   patchOwnership(host, scriptsDest);
   if (args.trimAdopt) trimAdopt(host, scriptsDest);
   patchDocumentationBudgets(host, scriptsDest);
-  writeKitVersion(host);
+  writeWorkingAgreementsNote(host);
 
   console.log(`copy-kit-to-host OK -> ${host}`);
   console.log(`profile: ${args.profile}`);
@@ -169,6 +171,7 @@ function main() {
   console.log(
     `scripts layout: ${args.scriptsLayout === 'merge' ? 'scripts/<area>' : 'scripts/railkit/<area>'}`
   );
+  console.log('umbrella: check:quality');
   console.log(`architecture roots: ${roots}`);
   if (installState.kept.length) {
     console.log(

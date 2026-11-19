@@ -14,7 +14,7 @@
 | [`CODE-FIRST.md`](CODE-FIRST.md) | Repeatable work → scripts/CI | Process or deploy how stuck in wiki |
 | [`WHY.md`](WHY.md) | Why apply this framework | Goal / means / hedge before treating rules as bureaucracy |
 | [`00-QUICK-START.md`](00-QUICK-START.md) | Install into a repo | First merge |
-| [`ADOPTION.md`](ADOPTION.md) | Bring a messy repo onto Railkit | Bootstrap / adopt |
+| [`ADOPTION.md`](ADOPTION.md) | Bring a messy repo onto these working agreements | Bootstrap / adopt |
 | [`DOCUMENTATION-PRINCIPLES.md`](DOCUMENTATION-PRINCIPLES.md) | How we write docs (structure + plain language) | Editing docs / doc-review |
 | [`product/heuristics/`](product/heuristics/ui-principles.md) | UI + fit templates | UI / fit review |
 | [`engineering/architecture/`](engineering/architecture/application-layering.md) | Where code belongs | API / domain placement |

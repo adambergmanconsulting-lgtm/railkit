@@ -1,12 +1,14 @@
 'use strict';
 
 /**
- * Normalize (brand exit): move nested scripts, rename the umbrella, drop the
- * install manual and adopt playbook, then fail if the brand remains.
+ * Normalize: flatten any nested scripts/railkit, drop install/adopt playbooks,
+ * keep the working-agreements attribution note, fail if branding remains elsewhere.
  */
 
 const fs = require('fs');
 const path = require('path');
+
+const ATTRIBUTION = 'docs/ops/working-agreements-note.md';
 
 function moveNestedScripts(host) {
   const nested = path.join(host, 'scripts', 'railkit');
@@ -37,10 +39,14 @@ function rewriteNativeText(host, walkFiles, umbrellaName) {
       continue;
     }
     if (text.includes('\0')) continue;
+    const rel = path.relative(host, abs).split(path.sep).join('/');
+    if (rel === ATTRIBUTION) continue;
     const gov = governingLink(abs, host);
     const next = text
       .replaceAll('scripts/railkit/', 'scripts/')
+      .replaceAll('scripts/railkit', 'scripts')
       .replaceAll('check:railkit', umbrellaName)
+      .replaceAll('docs/ops/kit-version.json', ATTRIBUTION)
       .replace(
         /\[[^\]]+\]\([^)]*(?:ADOPTION|00-QUICK-START)\.md[^)]*\)/g,
         `[priority ranks](${gov})`
@@ -66,7 +72,8 @@ function stripEngagementLines(abs) {
 }
 
 function assertNative(host, walkFiles) {
-  const banned = [/Railkit/, /check:railkit/, /scripts\/railkit/];
+  const bannedEverywhere = [/check:railkit/, /scripts\/railkit/];
+  const bannedExceptNote = [/Railkit/];
   const hits = [];
   for (const abs of walkFiles(host)) {
     let text;
@@ -78,8 +85,13 @@ function assertNative(host, walkFiles) {
     if (text.includes('\0')) continue;
     const rel = path.relative(host, abs).split(path.sep).join('/');
     if (rel.startsWith('node_modules/')) continue;
-    for (const re of banned) {
+    for (const re of bannedEverywhere) {
       if (re.test(text)) hits.push(`${rel} matches ${re}`);
+    }
+    if (rel !== ATTRIBUTION) {
+      for (const re of bannedExceptNote) {
+        if (re.test(text)) hits.push(`${rel} matches ${re}`);
+      }
     }
   }
   if (hits.length) {
@@ -102,6 +114,7 @@ function exitHost(host, deps) {
   rm(host, 'docs/ADOPTION.md');
   rm(host, 'agents/skills/adopt.md');
   rm(host, '.cursor/skills/adopt');
+  rm(host, 'docs/ops/kit-version.json');
   stripEngagementLines(path.join(host, 'llm.txt'));
   stripEngagementLines(path.join(host, '.cursorrules'));
   stripEngagementLines(path.join(host, 'README.md'));

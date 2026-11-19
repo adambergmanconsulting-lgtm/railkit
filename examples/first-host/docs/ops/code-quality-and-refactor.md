@@ -8,7 +8,7 @@
 - **Draftable copy:** when the host iterates public / SEO / pitch / pricing-page strings with a specialist model, keep one token-cheap draft surface — see [Draftable user-facing copy](#draftable-user-facing-copy).
 - **Net simpler:** delete or inline unused scaffolding before wrapping; future shape needs a named owner destination.
 - **First-pass splits:** `parent/<feature>/` + `index.ts` (or language equivalent) in the same change; index re-exports only the external surface.
-- **Ratchets:** extract and tighten; never raise ceilings to unblock ([architecture-ratchet.json](../../packs/js/architecture/architecture-ratchet.json)) — instrument (check/tool that serves a rank) of [governing-priorities.md](governing-priorities.md) Ranks **4** and **6**.
+- **Ratchets:** extract and tighten; never raise ceilings to unblock ([architecture-ratchet.json](../../scripts/architecture/architecture-ratchet.json)) — instrument (check/tool that serves a rank) of [governing-priorities.md](governing-priorities.md) Ranks **4** and **6**.
 - **Tighten on drop:** when observed counts fall, lower the matching ceiling in the same change ([Debt pressure and exception clocks](#debt-pressure-and-exception-clocks)).
 - **Breakpoints (defaults):** warn **400** lines; max **800** lines — see [Size ratchets and cost](#size-ratchets-breakpoints-and-cost).
 - **First pass ≠ mass shrink:** foundation **baselines** the ratchet; shrink **on contact** (when you open a file for real work), not a day-one sweep.
@@ -61,7 +61,7 @@ Instruments of [governing-priorities.md](governing-priorities.md) Ranks **4** an
 |------------|-----------|------------------------|
 | Doc ownership / budgets | `check:documentation*` | Wire for Rank **1** |
 | File-size / hotspot ratchet | `check:architecture*` | Baseline ceilings (Ranks **4**, **6**); set `roots` to host packages |
-| Unused exports / dead modules | `check:unused-export` + [`unused-export.json`](../../packs/js/unused-export/unused-export.json) | Mode `knip` or `queued` (owner + due); language-equivalent tool per matrix below |
+| Unused exports / dead modules | `check:unused-export` + [`unused-export.json`](../../scripts/unused-export/unused-export.json) | Mode `knip` or `queued` (owner + due); language-equivalent tool per matrix below |
 
 **Fail if:** claiming Rank **4/6** while Rank **1** dual homes (two docs both deciding the same thing) remain. **Should:** Knip-class still queued with owner + date after foundation exit. **Must:** undated / ownerless eternal soft skip of Knip-class when it is a named ideal for the host.
 
@@ -114,7 +114,7 @@ Owns the **reasoning** for file-size instruments (Ranks **4**/**6**). Adopt timi
 
 ### Breakpoints (kit defaults)
 
-Configured in [`architecture-budgets.json`](../../packs/js/architecture/architecture-budgets.json) (hosts may specialize; ceilings only tighten afterward):
+Configured in [`architecture-budgets.json`](../../scripts/architecture/architecture-budgets.json) (hosts may specialize; ceilings only tighten afterward):
 
 | Knob | Default | Effect |
 |------|---------|--------|

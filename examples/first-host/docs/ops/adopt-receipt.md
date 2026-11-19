@@ -10,7 +10,7 @@
 | Step | Result |
 |------|--------|
 | 1 Inventory | Dual homes: README vs DEPLOY deploy how; Slack release tribal |
-| 2 Install | `node scripts/install/copy-kit-to-host.js --profile product --scripts-merge --target examples/first-host` |
+| 2 Install | `node scripts/install/copy-kit-to-host.js --profile product --target examples/first-host` |
 | 3 Owners | CANONICAL domain spine → product/overview.md; Fast paths on deciding homes |
 | 4 Size ratchet | Baselined on fat `src/app.js`, then tightened after extract |
 | 5 Tribal → code | [tribal-inventory.md](tribal-inventory.md) |

@@ -2,7 +2,7 @@
   "name": "demo-catalog",
   "version": "0.1.0",
   "private": true,
-  "description": "Demo Catalog dogfood host (product profile, scripts merge)",
+  "description": "Demo Catalog dogfood host (product profile, host-native scripts)",
   "engines": {
     "node": ">=20"
   },

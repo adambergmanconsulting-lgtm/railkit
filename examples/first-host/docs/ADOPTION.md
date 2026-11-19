@@ -144,9 +144,9 @@ Do not report “done” from chat notes alone. Prefer an adopt receipt (example
 **should** — missing Fast path; Rank **7** queue missing owner or date; UI heuristics skipped on a UI host without a dated TODO; CI not wired to local checks.  
 **defer** — every Rank **7** instrument green day one; full vendor apply; living design page; perfect doc trim (still clock if named as ideal for this host).
 
-## Normalize (brand exit)
+## Normalize (drop bootstrap)
 
-Optional. When foundation and the working loop hold, make the install look like the host’s own docs and checks. From the framework checkout (this does not recopy):
+Optional. Install already uses host-native names (`check:quality`, `scripts/…`) and leaves one attribution note. When foundation and the working loop hold, drop the install scaffold. From the framework checkout (this does not recopy):
 
 ```bash
 node scripts/install/copy-kit-to-host.js --target <hostDir> --normalize
@@ -154,15 +154,15 @@ node scripts/install/copy-kit-to-host.js --target <hostDir> --normalize
 
 `--exit` is an alias for the same command.
 
-The host then owns the result as its own docs and checks:
+What changes:
 
-- `scripts/railkit/` moves to `scripts/`
-- `check:railkit` is renamed to `check:quality`
+- Any temporary nested scripts folder (from `--scripts-nested`) flattens into `scripts/`
 - This playbook, the quick start, and the adopt skill are removed
-- `docs/ops/adopt-receipt.md` stays, as a host record
-- The command fails if the host tree still contains the product name, `check:railkit`, or `scripts/railkit`
+- `docs/ops/working-agreements-note.md` stays (sole product attribution)
+- `docs/ops/adopt-receipt.md` stays when present
+- The command fails if branded install paths or the product name remain outside the attribution note
 
-Ranks, filled owners, skills, and the checks remain. They are no longer an install scaffold.
+Ranks, filled owners, skills, and the checks remain.
 
 ## Improve the framework after a host apply
 

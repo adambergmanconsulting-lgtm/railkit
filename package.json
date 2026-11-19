@@ -14,7 +14,7 @@
     "check:unused-export": "node packs/js/unused-export/check-unused-export.js",
     "check:editor-rules": "node adapters/cursor/check-always-on-rules.js --rules adapters/cursor/rules",
     "check:railkit": "node packs/js/check-umbrella.js && npm run check:editor-rules",
-    "test": "node --test scripts/install/copy-kit-to-host.test.js packs/js/unused-export/check-unused-export.test.js",
+    "test": "node --test scripts/install/copy-kit-to-host.test.js scripts/install/copy-kit-to-host.native.test.js packs/js/unused-export/check-unused-export.test.js",
     "install:host": "node scripts/install/copy-kit-to-host.js",
     "dogfood:first-host": "node scripts/install/dogfood-first-host.js",
     "check:first-host": "npm run dogfood:first-host && npm --prefix examples/first-host run check:quality && npm --prefix examples/first-host run test:catalog"

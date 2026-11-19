@@ -13,7 +13,7 @@ Copy `docs/` and `agents/` (and a thin editor adapter if you want). Skip this `p
 
 | Kit JS default | Host fills |
 |----------------|------------|
-| `npm run check:railkit` (umbrella) | One local+CI command that runs doc ownership + size/ratchet checks |
+| `npm run check:quality` (umbrella) | One local+CI command that runs doc ownership + size/ratchet checks |
 | `check:unused-export` / Knip | Language-equivalent unused-export tool, or `queued` with owner + due |
 | `npm test` / testing-bar unit command | Host unit (and e2e) commands in [testing-bar Host fill-in](../docs/ops/testing-bar.md#host-fill-in) |
 

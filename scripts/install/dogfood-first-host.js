@@ -3,7 +3,7 @@
 
 /**
  * Rebuild examples/first-host from the framework + host-only fixture.
- * Preserves src/ and host-only/test-catalog.js; force-installs product profile (scripts merge).
+ * Preserves src/ and host-only/test-catalog.js; force-installs product profile (host-native scripts/).
  */
 
 const { execFileSync } = require('child_process');
@@ -54,7 +54,7 @@ function writePackageJson() {
     name: 'demo-catalog',
     version: '0.1.0',
     private: true,
-    description: 'Demo Catalog dogfood host (product profile, scripts merge)',
+    description: 'Demo Catalog dogfood host (product profile, host-native scripts)',
     engines: { node: '>=20' },
     scripts: {
       'check:documentation': 'node scripts/documentation/check-documentation.js',
@@ -98,7 +98,6 @@ function main() {
       host,
       '--profile',
       'product',
-      '--scripts-merge',
       '--force',
     ],
     { cwd: root, stdio: 'inherit' }

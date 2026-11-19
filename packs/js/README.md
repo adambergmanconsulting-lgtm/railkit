@@ -10,7 +10,7 @@ Reference checks for a JS/TS repo (Node 20+). Principles in `docs/` do not requi
 | `architecture/check-architecture-ratchet.js` | `check:architecture:ratchet` |
 | `unused-export/check-unused-export.js` | `check:unused-export` (Rank **7**; `queued` or the host tool) |
 | `check-umbrella.js` | Host umbrella. `CHECK_FROM=<step>` skips earlier steps |
-| `lib/repo-root.js` | Shared root walk (`packs/js/`, `scripts/`, or `scripts/railkit/`) |
+| `lib/repo-root.js` | Shared root walk (`packs/js/`, `scripts/`, or nested `scripts/railkit/`) |
 
 Steps for `CHECK_FROM`: `documentation`, `ownership`, `architecture`, `ratchet`.
 
