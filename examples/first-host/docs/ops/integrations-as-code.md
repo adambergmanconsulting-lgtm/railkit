@@ -4,10 +4,10 @@
 
 ## Fast path (read first)
 
-- Put desired state in [`infra/contracts/`](../../infra/contracts/) (JSON/YAML).
+- Put desired state in `infra/contracts/` (JSON/YAML).
 - Prefer assert/apply scripts under `infra/scripts/` (owned by the host).
 - Docs explain why and link; they do not replace the contract.
-- During adopt: list portal-only steps; script them or give them an owner and due date ([ADOPTION.md](./governing-priorities.md)).
+- During adopt: list portal-only steps; script them or give them an owner and due date ([ADOPTION.md](../ADOPTION.md)).
 
 ## Prefer / Avoid
 
@@ -20,4 +20,4 @@
 
 ## Example
 
-See [`example-hosting-contract.json`](../../infra/contracts/example-hosting-contract.json). Replace with the host's cloud and DNS provider. Keep the idea: machine-readable desired state + code that applies or checks it.
+No hosting contract was copied. Record deploy in the CI host fill-in. Re-run install with `--packs hosting` when the host has DNS, edge, or a vendor portal.

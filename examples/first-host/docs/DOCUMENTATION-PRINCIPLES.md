@@ -27,7 +27,7 @@
 | Code-first principle | [CODE-FIRST.md](CODE-FIRST.md) |
 | Why apply this framework | [WHY.md](WHY.md) |
 | CI / script inputs (JSON) | Next to consumer under `scripts/` or `infra/` — not under `docs/` |
-| Seller offer, marketing, competition, consulting | Not part of this repo |
+| Offer / marketing / consulting playbooks | Not part of this framework |
 
 ## Authority when docs disagree
 
@@ -56,7 +56,7 @@
 
 ## Plain language
 
-**Owns:** how these docs should read. Seller docs follow this Prefer/Avoid by pointer. They do not keep a second prose rulebook.
+**Owns:** how these docs should read. Host product docs follow this Prefer/Avoid by pointer. They do not keep a second prose rulebook.
 
 | Prefer | Avoid |
 |--------|--------|
@@ -74,6 +74,8 @@
 | Dual home | Two docs that both decide the same thing |
 | Instrument | A check, test, or tool that serves a priority rank |
 | Ratchet | A size or quality budget that may only get stricter |
+| Slack (ratchet) | Observed count under the ceiling; tighten the ceiling, do not leave soft headroom |
+| Debt pressure | Each ship burns one named exception clear, ratchet tighten, or deliberate upgrade |
 | On contact | When you open a file for real product work |
 | Dated / clocked queue | Deferred work with a named owner and due date |
 | Actor-agnostic | Same rules for humans and agents |
@@ -88,17 +90,21 @@ Pick one intent from [README.md](../README.md#start-here-by-intent). Name the ta
 
 ### Model niches (host fill-in)
 
-Manual picker only (rules cannot switch the chat model). Leave this table empty until the host has chosen. An empty Prefer cell means do not ask anyone to switch models.
+Manual picker only (rules cannot switch the chat model). Niche rows are starters — keep, rename, or delete to match the host. Fill **Prefer** only when the host has chosen a model for that niche. An empty Prefer cell means do not ask anyone to switch models.
 
 | Niche | Prefer |
 |-------|--------|
-| | |
+| Default coding / implement | |
+| UX / human-psychology reasoning (not code) | |
+| Public / SEO / marketing copy draft | |
+| Complex multi-seam refactor | |
+| Cheap triage / small edits | |
 
-When the host has a public-copy draft surface, open that file only for those string edits ([code-quality-and-refactor.md](ops/code-quality-and-refactor.md#draftable-user-facing-copy)). Do not treat model choice as a product claim.
+Optional example Prefer values (not policy): [adapters/README.md — Example model niches fill](../adapters/README.md#example-model-niches-fill). When the host has a public-copy draft surface, open that file only for those string edits ([code-quality-and-refactor.md](ops/code-quality-and-refactor.md#draftable-user-facing-copy)).
 
 ### Review situating (token bar)
 
-Shared Prefer/Avoid for review skills (`doc-review`, `layering-review`, `stability-review`, `ui-review`, `fit-review`, `priorities-review`, `engagement-review`):
+Shared Prefer/Avoid for review skills (`doc-review`, `layering-review`, `stability-review`, `ui-review`, `fit-review`, `priorities-review`):
 
 | Prefer | Avoid |
 |--------|--------|
@@ -140,4 +146,4 @@ The JS pack command names are below. Other stacks use the host's equivalent chec
 | Line budgets | `check:documentation` |
 | Fast path + one owner per Open cell | `check:documentation:ownership` |
 
-Budgets: [`documentation-budgets.json`](../scripts/documentation/documentation-budgets.json).
+Budgets: [`documentation-budgets.json`](../packs/js/documentation/documentation-budgets.json).

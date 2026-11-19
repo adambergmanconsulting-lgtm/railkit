@@ -15,7 +15,7 @@ Tests and CI test jobs are **instruments of Rank 2** (checks/tools that serve th
 - **Unit / seam** for domain and API logic; **e2e** when a user-visible path changes and a harness exists.
 - **Docs-only / pure rename:** proof not required.
 - Missing harness (Rank **7**): dated queue (owner + due) + characterization or manual proof for this PR — never zero proof on a behavior change.
-- CI: [ci-flow.md](ci-flow.md). Adopt: [ADOPTION.md](./governing-priorities.md).
+- CI: [ci-flow.md](ci-flow.md). Adopt: [ADOPTION.md](../ADOPTION.md#correct-sequence).
 
 ## Why (consequence)
 
@@ -47,12 +47,12 @@ Rank **2** says execution truth is code **and** a checkable trail. Without tests
 
 | Item | Host value |
 |------|------------|
-| Unit command | `npm run test:catalog` |
-| E2e command | None |
-| Preferred harness owner (how) | This file, Host fill-in. Extend `scripts/test-catalog.js`. |
-| Preferred harness (one line) | Catalog seam tests via `scripts/test-catalog.js`; extend existing |
-| When e2e is mandatory vs optional | Optional until e2e harness exists (Rank 7 queue) |
-| Quarantine / skip policy | No silent permanent skip |
+| Unit command | _(e.g. `npm test`)_ |
+| E2e command | _(e.g. `npm run test:e2e`)_ |
+| Preferred harness owner (how) | _(path to host testing / suite grammar doc)_ |
+| Preferred harness (one line) | _(e.g. Spec suites + dialect data; extend existing)_ |
+| When e2e is mandatory vs optional | _(edit; must still honor Rank 2)_ |
+| Quarantine / skip policy | _(dated owner; no silent permanent skip — Rank 4)_ |
 
 ## Fail if
 

@@ -1,23 +1,23 @@
-# Demo Catalog (first-host)
+# Host product (replace after install)
 
-Small JS catalog demo. Dogfood host after exit: the working agreements are this repo's own. Not a product.
+**Working agreements installed.** Specialize this file for the host product.
 
 ## Start here by intent
 
 | Intent | Open |
 |--------|------|
+| Install / adopt | [docs/00-QUICK-START.md](docs/00-QUICK-START.md) ; [docs/ADOPTION.md](docs/ADOPTION.md) |
 | Implement / fix / refactor | [AGENTS.md](AGENTS.md) → [docs/CANONICAL-SOURCES.md](docs/CANONICAL-SOURCES.md) |
 | CI / merge | [docs/ops/ci-flow.md](docs/ops/ci-flow.md) |
-| Product overview | [docs/product/overview.md](docs/product/overview.md) |
-| Deploy / hosting contract | [docs/ops/tribal-inventory.md](docs/ops/tribal-inventory.md) (queued) → [infra/contracts/](infra/contracts/) |
-| Adopt receipt | [docs/ops/adopt-receipt.md](docs/ops/adopt-receipt.md) |
+| Tests when behavior moves | [docs/ops/testing-bar.md](docs/ops/testing-bar.md) then Preferred harness owner (Host fill-in) |
+| Code-first / tribal → code | [docs/CODE-FIRST.md](docs/CODE-FIRST.md) |
 
-## Product
-
-Catalog list + metrics strip. Domain spine: [docs/product/overview.md](docs/product/overview.md).
+**Session start:** pick one row. Name the task; open only that owner Fast path.
 
 ## Checks
 
 ```bash
-npm run check:quality
+npm run check:railkit
 ```
+
+The install umbrella name is `check:railkit`. Normalize (`--normalize`) renames it to `check:quality`. JS pack resume: `CHECK_FROM=documentation|ownership|architecture|ratchet`.

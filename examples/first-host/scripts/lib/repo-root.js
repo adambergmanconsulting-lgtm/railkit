@@ -6,10 +6,10 @@ const path = require('path');
 /**
  * Resolve host/kit repo root whether scripts live at:
  * - <root>/packs/js/<area>/ (kit checkout)
- * - <root>/scripts/<area>/ (host after exit, or --scripts-merge)
- * - <root>/scripts/<area>/ (host during an engagement)
+ * - <root>/scripts/<area>/ (host after normalize, or --scripts-merge)
+ * - <root>/scripts/railkit/<area>/ (host after install, nested layout)
  * Walks up until docs/CODE-FIRST.md + package.json exist
- * (CODE-FIRST stays after exit; the adopt playbook does not).
+ * (CODE-FIRST stays after normalize; the adopt playbook does not).
  */
 function findRepoRoot(startDir) {
   let dir = path.resolve(startDir);

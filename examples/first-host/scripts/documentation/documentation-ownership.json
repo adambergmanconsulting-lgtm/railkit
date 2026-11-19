@@ -2,7 +2,9 @@
   "decidingHomes": [
     "docs/CANONICAL-SOURCES.md",
     "docs/CODE-FIRST.md",
+    "docs/ADOPTION.md",
     "docs/DOCUMENTATION-PRINCIPLES.md",
+    "docs/00-QUICK-START.md",
     "docs/ops/ci-flow.md",
     "docs/ops/code-quality-and-refactor.md",
     "docs/ops/ongoing-engineering-bar.md",
@@ -16,5 +18,5 @@
   ],
   "fastPathMaxNonEmptyLines": 25,
   "canonicalTaskTable": "docs/CANONICAL-SOURCES.md",
-  "forbidPlaceholders": true
+  "forbidPlaceholders": false
 }

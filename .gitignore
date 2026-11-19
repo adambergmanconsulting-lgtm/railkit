@@ -7,4 +7,4 @@ Thumbs.db
 !.env.example
 .cursor/
 !.gitkeep
-kit/packs/js/architecture/architecture-ratchet-state.json
+packs/js/architecture/architecture-ratchet-state.json

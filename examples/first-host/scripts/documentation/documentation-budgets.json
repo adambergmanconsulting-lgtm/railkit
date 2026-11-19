@@ -3,9 +3,11 @@
     "hub": {
       "globs": [
         "docs/CANONICAL-SOURCES.md",
+        "docs/00-QUICK-START.md",
         "docs/DOCUMENTATION-PRINCIPLES.md",
         "docs/CODE-FIRST.md",
         "docs/WHY.md",
+        "docs/ADOPTION.md",
         "AGENTS.md"
       ],
       "max": 300,
@@ -33,7 +35,14 @@
       "warn": 300
     },
     "indexes": {
-      "globs": ["README.md"],
+      "globs": [],
+      "max": 200,
+      "warn": 180
+    },
+    "readme": {
+      "globs": [
+        "README.md"
+      ],
       "max": 400,
       "warn": 320
     }

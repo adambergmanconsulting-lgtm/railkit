@@ -10,7 +10,7 @@
 
 1. **Truth is code and tests** — governing Rank **2** ([governing-priorities.md](docs/ops/governing-priorities.md), [testing-bar.md](docs/ops/testing-bar.md)). If behavior changes, add or update proof in the same change: open Preferred harness owner from testing-bar Host fill-in when filled, then extend that harness — do not invent a parallel suite. If docs disagree with shipped behavior, fix the docs in the same change (or mark story rows Retired / Partial).
 2. **Read order:** this file → [docs/CANONICAL-SOURCES.md](docs/CANONICAL-SOURCES.md) → **one** owner from the task table → implement.
-3. **Do not browse** [docs/MAP.md](https://github.com/adambergmanconsulting-lgtm/railkit/blob/main/kit/docs/MAP.md) or `docs/wip/` unless you have a named task.
+3. **Do not browse** `docs/wip/` unless you have a named task. This host has no doc map.
 4. **Repeatable how lives in code** — `scripts/`, `infra/`, workflows, and [agents/skills/](agents/skills/). See [docs/CODE-FIRST.md](docs/CODE-FIRST.md).
 
 Words we use: [DOCUMENTATION-PRINCIPLES.md — Plain language](docs/DOCUMENTATION-PRINCIPLES.md#plain-language).
@@ -21,7 +21,7 @@ If an agent is editing: **do the work** — fix must/should issues, run skills a
 
 1. **Heuristic fork** — two or more valid Prefer/Avoid paths (use numbered forks). Includes small domain splits (for example admin vs end-user) when both are valid.
 2. **Hard approach conflict** — two coherent designs in the code; a human must pick.
-3. **Dual homes** — two docs both decide the same thing, and no named decider or due date ([ADOPTION.md](./docs/ops/governing-priorities.md)).
+3. **Dual homes** — two docs both decide the same thing, and no named decider or due date ([ADOPTION.md](docs/ADOPTION.md)).
 4. **Missing secret or access** the agent cannot get.
 
 **Do not stop** the whole job when a Rank **7** check cannot run yet (for example no test harness): write a **dated queue** (owner + due date) and continue. Yardstick: [governing-priorities.md](docs/ops/governing-priorities.md) Rank **7**.
@@ -31,9 +31,9 @@ If an agent is editing: **do the work** — fix must/should issues, run skills a
 ## Repo rules (after adopt)
 
 - **Dead code:** keep new helpers private unless a second file imports them in the same change. Delete or unexport when importers go away.
-- **Size budgets (ratchets):** extract and tighten; do not raise `architecture-ratchet` ceilings to pass CI.
+- **Size budgets (ratchets):** extract and tighten; do not raise `architecture-ratchet` ceilings to pass CI. When observed counts drop, lower the matching ceiling in the same change ([code-quality-and-refactor.md](docs/ops/code-quality-and-refactor.md#debt-pressure-and-exception-clocks)).
 - **Thin boundaries:** HTTP/UI shells parse and call; domain modules own persistence and side effects ([application-layering.md](docs/engineering/architecture/application-layering.md)).
-- **Wrap-up:** when exports change, run the unused-export check if it is wired; always run the architecture check (and doc checks when docs change) and fix in-tree. Rank order: [governing-priorities.md](docs/ops/governing-priorities.md).
+- **Wrap-up:** when exports change, run the unused-export check if it is wired; always run the architecture check (and doc checks when docs change) and fix in-tree. Tighten any ratchet that this change improved. Rank order: [governing-priorities.md](docs/ops/governing-priorities.md). Release cuts: one debt burn per [ci-flow.md](docs/ops/ci-flow.md#debt-pressure-rank-4--5) when the host wires it.
 
 ## Maintaining these rules
 

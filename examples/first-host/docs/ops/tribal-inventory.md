@@ -1,23 +1,21 @@
-# Tribal → code inventory
+# Tribal to code inventory
 
-**Purpose:** Adopt step 5 inventory for Demo Catalog (first-host). Dated queues are Rank **7** OK.
+**Purpose:** Adopt step 5 worksheet. A dated queue is allowed. An ownerless skip is not.
 
 ## Fast path (read first)
 
-- Inventory exists (adopt exit).
-- Prefer script / contract / workflow; else owner + date.
+- One row per process that today lives in chat, a wiki, or someone's head.
+- Prefer a script, workflow, contract, or skill.
+- Otherwise name an owner and a date. A slipped date comes back into the working loop.
 
 ## Inventory
 
 | Process (was tribal) | Status | Owner / path |
 |----------------------|--------|----------------|
-| Deploy / Vercel token steps (README vs DEPLOY dual home) | Queued | Hosting contract under `infra/contracts/` — owner eng lead — target 2026-10-15 |
-| "Ask Slack for release" | Queued | Replace with CI umbrella note in [ci-flow.md](ci-flow.md) — 2026-10-15 |
-| Catalog quality bands | Moved to code | `src/catalog.js` + `npm run test:catalog` |
+| _(name the process)_ | moved to code, or queued | _(script path, or owner + YYYY-MM-DD)_ |
 
 ## Dual homes closed
 
 | Concept | Winner | Demoted |
 |---------|--------|---------|
-| Deploy how | This inventory + future contract | [DEPLOY.md](../../DEPLOY.md) index only; README points here |
-| Product spine | [overview.md](../product/overview.md) | README product blurb indexes only |
+| _(one concept)_ | _(one doc)_ | _(the other doc now only points here)_ |

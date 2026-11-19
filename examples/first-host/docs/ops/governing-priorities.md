@@ -2,7 +2,7 @@
 
 **Purpose:** Ranked yardstick for this repo. Higher rank wins when checks or tools conflict.  
 **Owns:** priority ranks, how a host adjusts depth, and which practices are **consequences** (not peer goals).  
-**Does not own:** how to run a specific gate ([testing-bar.md](testing-bar.md), [code-quality-and-refactor.md](code-quality-and-refactor.md), [ci-flow.md](ci-flow.md)), the engagement adopt sequence ([ADOPTION.md](./governing-priorities.md), removed at exit), doc-structure ranks ([DOCUMENTATION-PRINCIPLES.md](../DOCUMENTATION-PRINCIPLES.md)), agent stop allowlist detail ([AGENTS.md](../../AGENTS.md#agent-stop-allowlist)).
+**Does not own:** how to run a specific gate ([testing-bar.md](testing-bar.md), [code-quality-and-refactor.md](code-quality-and-refactor.md), [ci-flow.md](ci-flow.md)), the adopt sequence ([ADOPTION.md](../ADOPTION.md), removed at normalize), doc-structure ranks ([DOCUMENTATION-PRINCIPLES.md](../DOCUMENTATION-PRINCIPLES.md)), agent stop allowlist detail ([AGENTS.md](../../AGENTS.md#agent-stop-allowlist)).
 
 ## Fast path (read first)
 
@@ -10,11 +10,11 @@
 - Tests, CI, Knip, and size ratchets (budgets that only get stricter) are **instruments** — checks or tools that serve these ranks — see [Consequences](#consequences-not-peer-goals).
 - Rank **7** = **clocked** depth-fit (deferred with owner + due date), not soft forever-skip.
 - Agents auto-run must/should; stop only per [AGENTS.md stop allowlist](../../AGENTS.md#agent-stop-allowlist).
-- During an engagement, the adopt sequence implements this yardstick ([ADOPTION.md](./governing-priorities.md)). After exit, this rank table is the owner.
+- During adopt, the sequence implements this yardstick ([ADOPTION.md](../ADOPTION.md#correct-sequence)). After normalize, this rank table is the owner.
 
 ## Why
 
-A pile of “must wire X” checklists drifts into cargo-cult gates. Soft optional nudges drift into skipped work. The yardstick is ranks + fail-if, then procedures as consequences. Customers differ in harness maturity; they get **dated queues** (deferred with owner + due date), not silent skips of situating (opening the one right owner doc before edit) or unverified behavior change.
+A pile of “must wire X” checklists drifts into cargo-cult gates. Soft optional nudges drift into skipped work. The yardstick is ranks + fail-if, then procedures as consequences. Hosts differ in harness maturity; they get **dated queues** (deferred with owner + due date), not silent skips of situating (opening the one right owner doc before edit) or unverified behavior change.
 
 ### Why this order (dependency chain)
 
@@ -28,9 +28,9 @@ Higher ranks are prerequisites, not peer preferences:
 6. **Net-simpler structure** — Size/dead-code pressure only helps after owners and proof exist; otherwise you rearrange noise. Prefer: ratchet + extract. Avoid: skill/docs without a ceiling, or ceilings without code-first how for the recurring cleanup. **Foundation baselines** size; **on contact** (when you open a file for real work) shrinks hotspots — not a day-one mass shrink, and not “agents cannot edit large files” ([code-quality-and-refactor.md](code-quality-and-refactor.md#size-ratchets-breakpoints-and-cost)).
 7. **Fit depth** — Ideal instruments (Knip-class, full e2e on CI, vendor apply) are **named and clocked**, never faked green and never soft-skipped; Rank 7 never excuses skipping 1–2.
 
-**Adopt timing vs rank numbers:** Rank **2** binds on the **first behavior-changing touch** (working-loop on contact). An early file-size ratchet (Ranks **4/6**) is foundation *structure* support — it does **not** outrank Rank **2** proof when behavior moves. Sequence: [ADOPTION.md](./governing-priorities.md).
+**Adopt timing vs rank numbers:** Rank **2** binds on the **first behavior-changing touch** (working-loop on contact). An early file-size ratchet (Ranks **4/6**) is foundation *structure* support — it does **not** outrank Rank **2** proof when behavior moves. Sequence: [ADOPTION.md](../ADOPTION.md#correct-sequence).
 
-**Not the same yardstick:** doc-structure ranks ([DOCUMENTATION-PRINCIPLES.md](../DOCUMENTATION-PRINCIPLES.md)) are separate. Seller engagement ranks are not part of this repo. This file owns **host governing** ranks only.
+**Not the same yardstick:** doc-structure ranks ([DOCUMENTATION-PRINCIPLES.md](../DOCUMENTATION-PRINCIPLES.md)) are separate. This file owns **host governing** ranks only.
 
 ## Ranked priorities
 
@@ -53,6 +53,9 @@ Higher ranks are prerequisites, not peer preferences:
 | Local = CI umbrella ([ci-flow.md](ci-flow.md)) | **3**, **4** | Gates bind every editor the same way |
 | File-size / hotspot ratchet | **4**, **6** | Early mechanical support; **baseline then on-contact extract** (warn 400 / max 800 defaults) — cost/entropy, not “agents cannot work” |
 | Unused-export / Knip-class | **4**, **6** | Ideal depth; **clockable** under Rank **7** — kit ships `check:unused-export` (`queued` \| `knip`) |
+| Tighten-on-drop (all ratchet classes) | **4**, **6** | When observed falls, lower the ceiling in the same change — [code-quality-and-refactor.md](code-quality-and-refactor.md#debt-pressure-and-exception-clocks) |
+| Exception allowlists (deps, lint, skips) | **4**, **7** | Named shrinkable clocks; burned under release debt pressure |
+| Release debt pressure (one burn per cut) | **4**, **5** | Host release loop Prefer/Avoid — [ci-flow.md](ci-flow.md#debt-pressure-rank-4--5) |
 | Thin adapters / skills | **3**, **5** | Policy stays in docs; tools stay thin |
 | Tribal → code inventory | **5**, **7** | Inventory day one; full automation may be clocked |
 | Agent auto-loop | **3**, **5** | When an agent is the editor: run skills and same-turn must/should without permission prompts; pause only on [stop allowlist](../../AGENTS.md#agent-stop-allowlist) |
@@ -63,7 +66,7 @@ Higher ranks are prerequisites, not peer preferences:
 
 **Where clocks live:** unused-export uses mechanical `unused-export.json` (`owner` + `due`) via `check:unused-export`. Other ideal checks (UI rails, vendor apply, full e2e suite) use [deferred-checks.md](deferred-checks.md) until a dedicated check exists.
 
-## Customer adjustment
+## Host adjustment
 
 Use ranks to negotiate depth — not to invert them.
 
@@ -71,7 +74,8 @@ Use ranks to negotiate depth — not to invert them.
 |-----------|---------------------------|---------------|
 | No e2e harness yet | Full e2e suite in CI (owner + date) | Rank **2** proof on behavior changes (unit/seam or characterization + dated harness queue) |
 | Strict privacy / no cloud agents | Fancy agent setups | Rank **1**–**4** with human-led editing + local/CI gates |
-| Legacy size debt | Aggressive extract sweep | Rank **4** (baseline ceilings; never raise to unblock) |
+| Legacy size debt | Aggressive extract sweep | Rank **4** (baseline ceilings; never raise to unblock; tighten on drop) |
+| No release script yet | Debt-pressure doctor | Rank **4** on wired ratchets; add debt pressure when the ship loop exists |
 | Many packages | Org-wide Knip day one | Rank **1** router for the packages in scope first |
 | Date pressure | Ideal adopt steps 7–10 with clocks | Rank **1** situating and Rank **2** proof on the seam you touch |
 | Agent is the editor | — | Soft opt-out of must/should (“shall I?”, skip nudges); stop only on allowlist |

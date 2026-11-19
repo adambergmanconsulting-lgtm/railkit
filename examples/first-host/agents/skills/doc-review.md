@@ -16,7 +16,7 @@ One subject sentence (`ownership:` / `structure:` / `prose:` / `hub:` / `pushbac
 3. Rank 3–4: one job per section; layer honesty (decide ≠ index ≠ claim ≠ journey ≠ **cache**). Prefer owners over aggregates ([DOCUMENTATION-PRINCIPLES.md](../../docs/DOCUMENTATION-PRINCIPLES.md#documentation-structure)).
 4. Why vs how / code-first: delete duplicate how; leave pointers.
 5. Plain language: shorten; replace unexplained jargon; define kit terms on first use or link the owner Fast path.
-6. **Hubs:** a root README must **route** named jobs without deciding. For commercial pitch jobs (sell / buyer / bring / exit), hand off to skill `engagement-review` when that skill is installed. Do not invent a second pitch policy here.
+6. **Hubs:** a root README must **route** named jobs without deciding. Do not invent a second policy tree in the hub.
 7. **Pushback check:** if a structure Prefer/Avoid or fail-if is wrong for a real doc job, numbered fork — (1) keep yardstick and fix docs, or (2) edit [DOCUMENTATION-PRINCIPLES.md](../../docs/DOCUMENTATION-PRINCIPLES.md) (confirm) then align docs. Do not silently ignore ranks.
 8. Extend gates when the same fail repeats twice (with the yardstick still believed).
 
@@ -24,6 +24,6 @@ One subject sentence (`ownership:` / `structure:` / `prose:` / `hub:` / `pushbac
 
 **rank · file · fail-if · fix · severity**  
 **must** = dual owners (two docs that both decide the same thing), router fork (parallel Start Here tables), broken hub, cache treated as deciding owner for another file’s contract, Prefer/Avoid silently ignored with no fork.  
-**should** = section job, stale pointer, dense jargon without a first-use definition, prose a new host editor cannot apply, index silently paraphrasing (cache without the cache mark), commercial hub with no Open cell for a named pitch job (then `engagement-review`).  
+**should** = section job, stale pointer, dense jargon without a first-use definition, prose a new host editor cannot apply, index silently paraphrasing (cache without the cache mark).  
 **defer** = pure trim of already-clear wording.  
 **pushback** = numbered fork to change structure Prefer/Avoid or fail-if (confirm); not a soft skip of the review.

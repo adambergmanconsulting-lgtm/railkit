@@ -1,0 +1,13 @@
+---
+name: doc-review
+description: >-
+  Use when editing or reviewing docs structure, ownership, or plain language.
+  Checks one deciding owner, indexes vs caches, plain language, hub routing.
+  Canonical body: agents/skills/doc-review.md. Not a second policy tree.
+---
+
+# doc-review (Cursor adapter)
+
+**Canonical skill:** [agents/skills/doc-review.md](../../../../agents/skills/doc-review.md)
+
+Follow that file. Owner yardstick: [docs/DOCUMENTATION-PRINCIPLES.md](../../../../docs/DOCUMENTATION-PRINCIPLES.md). Do not restate Prefer/Avoid here.

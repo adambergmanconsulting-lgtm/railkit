@@ -2,7 +2,7 @@
   "name": "demo-catalog",
   "version": "0.1.0",
   "private": true,
-  "description": "Demo Catalog dogfood host after the working agreements were cut over",
+  "description": "Demo Catalog dogfood host (product profile, scripts merge)",
   "engines": {
     "node": ">=20"
   },

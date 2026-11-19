@@ -4,26 +4,29 @@ on:
   push:
     paths:
       - 'examples/first-host/**'
-      - 'kit/scripts/**'
-      - 'kit/packs/**'
+      - 'scripts/install/**'
+      - 'packs/**'
+      - 'docs/**'
+      - 'agents/**'
+      - 'adapters/**'
+      - 'templates/**'
   pull_request:
     paths:
       - 'examples/first-host/**'
-      - 'kit/scripts/**'
-      - 'kit/packs/**'
+      - 'scripts/install/**'
+      - 'packs/**'
+      - 'docs/**'
+      - 'agents/**'
+      - 'adapters/**'
+      - 'templates/**'
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: examples/first-host
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Host gates on first-host
-        run: npm run check:quality
-      - name: Catalog seam tests
-        run: npm run test:catalog
+      - name: Dogfood install + host gates
+        run: npm run check:first-host

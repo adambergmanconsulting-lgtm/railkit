@@ -14,9 +14,9 @@ One subject sentence (`priority:` / `instrument:`). One review skill per turn. O
 1. Name the conflict (e.g. Knip before owners; e2e theater; raising ceilings).
 2. Map each side to a [rank](../../docs/ops/governing-priorities.md#ranked-priorities) or [instrument](../../docs/ops/governing-priorities.md#consequences-not-peer-goals).
 3. Higher rank wins; rewrite the plan so instruments follow.
-4. Customer depth: use [Customer adjustment](../../docs/ops/governing-priorities.md#customer-adjustment) — **clock** Rank **7** (owner + date) only; never invert **1**–**2**; undated eternal soft skip fails Rank **7**.
+4. Host depth: use [Host adjustment](../../docs/ops/governing-priorities.md#host-adjustment) — **clock** Rank **7** (owner + date) only; never invert **1**–**2**; undated eternal soft skip fails Rank **7**.
 5. Agent editor: auto must/should; stop only on [AGENTS.md stop allowlist](../../AGENTS.md#agent-stop-allowlist).
-6. Point adopt/CI/testing owners; do not paste Prefer/Avoid into the skill. Teaching story: [rank-chain-example.md](https://github.com/adambergmanconsulting-lgtm/railkit/blob/main/kit/docs/ops/rank-chain-example.md).
+6. Point adopt/CI/testing owners; do not paste Prefer/Avoid into the skill. Teaching story: rank-chain-example.md.
 
 ## Finding shape
 

@@ -4,6 +4,7 @@ Canonical skill bodies live here as plain markdown. Editor tools get **thin adap
 
 | Skill | Owner doc | When |
 |-------|-----------|------|
+| [adopt.md](skills/adopt.md) | [ADOPTION.md](../docs/ADOPTION.md) | Bootstrap this repo's owners and checks |
 | [priorities-review.md](skills/priorities-review.md) | [governing-priorities.md](../docs/ops/governing-priorities.md) | Check vs rank conflicts on a host |
 | [doc-review.md](skills/doc-review.md) | [DOCUMENTATION-PRINCIPLES.md](../docs/DOCUMENTATION-PRINCIPLES.md) | Ownership / dual homes / caches / plain language / hub routing |
 | [layering-review.md](skills/layering-review.md) | layering + code-quality | Placement / simpler after change / size debt |
