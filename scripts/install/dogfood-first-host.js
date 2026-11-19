@@ -39,6 +39,16 @@ function rmGenerated() {
   }
 }
 
+function dropPackTests(hostDir) {
+  const hit = path.join(
+    hostDir,
+    'scripts',
+    'unused-export',
+    'check-unused-export.test.js'
+  );
+  fs.rmSync(hit, { force: true });
+}
+
 function writePackageJson() {
   const pkg = {
     name: 'demo-catalog',
@@ -95,6 +105,7 @@ function main() {
   );
   writePackageJson();
   restoreHostOnly();
+  dropPackTests(host);
   console.log('dogfood:first-host OK');
 }
 

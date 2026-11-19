@@ -128,7 +128,9 @@ function main() {
   copyDir(path.join(kitRoot, 'agents'), path.join(host, 'agents'));
   copyDir(path.join(kitRoot, 'adapters', 'cursor', 'rules'), path.join(host, '.cursor', 'rules'));
   copyDir(path.join(kitRoot, 'adapters', 'cursor', 'skills'), path.join(host, '.cursor', 'skills'));
-  copyDir(path.join(kitRoot, 'packs', 'js'), scriptsDest);
+  copyDir(path.join(kitRoot, 'packs', 'js'), scriptsDest, {
+    skip: ['check-unused-export.test.js'],
+  });
   copyFile(
     path.join(kitRoot, 'adapters', 'cursor', 'check-always-on-rules.js'),
     path.join(scriptsDest, 'editor', 'check-always-on-rules.js')

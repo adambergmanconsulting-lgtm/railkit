@@ -5,7 +5,7 @@ const path = require('path');
 
 /**
  * Resolve host/kit repo root whether scripts live at:
- * - <root>/packs/js/<area>/ (kit checkout)
+ * - <root>/packs/js/<area>/ (framework checkout)
  * - <root>/scripts/<area>/ (host after normalize, or --scripts-merge)
  * - <root>/scripts/railkit/<area>/ (host after install, nested layout)
  * Walks up until docs/CODE-FIRST.md + package.json exist
