@@ -110,6 +110,10 @@ test('product profile keeps ui and fit templates', () => {
   run(host, ['--profile', 'product']);
   assert.equal(fs.existsSync(path.join(host, 'docs/product/heuristics/ui-principles.md')), true);
   assert.equal(
+    fs.existsSync(path.join(host, 'docs/product/heuristics/mutation-chrome.md')),
+    true
+  );
+  assert.equal(
     fs.existsSync(path.join(host, 'docs/product/heuristics/customer-targets.md')),
     true
   );

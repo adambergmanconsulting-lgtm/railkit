@@ -21,6 +21,7 @@
 | Priorities / check conflicts | [docs/ops/governing-priorities.md](docs/ops/governing-priorities.md) · skill `priorities-review` |
 | Stability | [docs/ops/ongoing-engineering-bar.md](docs/ops/ongoing-engineering-bar.md) · skill `stability-review` |
 | UI review | [docs/product/heuristics/ui-principles.md](docs/product/heuristics/ui-principles.md) · skill `ui-review` |
+| Mutation chrome / CRUD visibility | [docs/product/heuristics/mutation-chrome.md](docs/product/heuristics/mutation-chrome.md) · skill `ui-review` |
 | Fit (product templates) | [customer-targets](docs/product/heuristics/customer-targets.md) then [customer-fit](docs/product/heuristics/customer-fit.md) · skill `fit-review` |
 | Doc review | [docs/DOCUMENTATION-PRINCIPLES.md](docs/DOCUMENTATION-PRINCIPLES.md) · skill `doc-review` |
 | Editor adapters / setups | [adapters/README.md](adapters/README.md) |

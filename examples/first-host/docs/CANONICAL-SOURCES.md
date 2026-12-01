@@ -17,6 +17,7 @@
 | Concern | Owner |
 |---------|--------|
 | UX ranks, tensions, Moments | [ui-principles.md](product/heuristics/ui-principles.md) |
+| Mutation chrome / CRUD visibility / create session | [mutation-chrome.md](product/heuristics/mutation-chrome.md) |
 | Locked chrome strings / microcopy grammar | [ui-naming.md](product/heuristics/ui-naming.md) |
 | In-page regions / content hierarchy | [in-page-layout.md](product/heuristics/in-page-layout.md) |
 | Who we serve / Primary jobs | [customer-targets.md](product/heuristics/customer-targets.md) |
@@ -50,6 +51,7 @@
 | What CI to run / merge bar | [ci-flow.md](ops/ci-flow.md) |
 | Doc ownership / dual homes | [DOCUMENTATION-PRINCIPLES.md](DOCUMENTATION-PRINCIPLES.md) |
 | UI chrome conflict | [ui-principles.md](product/heuristics/ui-principles.md) |
+| Action visibility / create honesty / illegal chrome | [mutation-chrome.md](product/heuristics/mutation-chrome.md) |
 | Should we build this (fit) | [customer-fit.md](product/heuristics/customer-fit.md) |
 | Portal / deploy / DNS only in wiki | [CODE-FIRST.md](CODE-FIRST.md) |
 | Bootstrap this repo's owners and checks | [ADOPTION.md](ADOPTION.md) |

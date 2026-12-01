@@ -14,6 +14,7 @@ Session: pick one intent. Name the task in one sentence. Open only that owner Fa
 - stability / side writes / leftover forks -> docs/ops/ongoing-engineering-bar.md ; skill stability-review
 - tests when behavior moves -> docs/ops/testing-bar.md then Preferred harness owner (Host fill-in)
 - UI / design pass -> docs/product/heuristics/ui-principles.md ; skill ui-review
+- mutation chrome / CRUD visibility / create session -> docs/product/heuristics/mutation-chrome.md ; skill ui-review
 - fit / who we serve -> docs/product/heuristics/customer-targets.md then customer-fit.md ; skill fit-review
 - doc structure / plain language -> docs/DOCUMENTATION-PRINCIPLES.md ; skill doc-review
 - skills -> agents/skills/

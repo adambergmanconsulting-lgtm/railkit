@@ -13,6 +13,7 @@
     "docs/ops/integrations-as-code.md",
     "docs/engineering/architecture/application-layering.md",
     "docs/product/heuristics/ui-principles.md",
+    "docs/product/heuristics/mutation-chrome.md",
     "docs/product/heuristics/customer-fit.md",
     "docs/product/heuristics/customer-targets.md"
   ],

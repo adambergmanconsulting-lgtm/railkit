@@ -10,7 +10,7 @@ function stripPackIntents(host, packs, kept = []) {
   const lineDrop = [];
   if (!packs.has('ui')) {
     lineDrop.push(
-      /ui-review|ui-principles|ui-naming|in-page-layout|living-design|UI review|UI \/ design|UI chrome|UX ranks|Locked chrome|In-page regions/i
+      /ui-review|ui-principles|ui-naming|in-page-layout|living-design|mutation-chrome|Mutation chrome|CRUD visibility|UI review|UI \/ design|UI chrome|UX ranks|Locked chrome|In-page regions|Action visibility|create honesty|illegal chrome/i
     );
   }
   if (!packs.has('fit')) {

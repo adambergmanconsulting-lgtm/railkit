@@ -17,6 +17,8 @@
 **Cause:** a shared contract exists, but an old path still uses the old graph; or Rank 2 / delivery pressure spawned a parallel how.  
 **Touch rule:** name the SSOT / preferred instrument; move the failing or new work onto it; keep delivery variants as efficiency choices, not a second priority chain. Dual-run only as a **calculated strangler** (owner + due + cutover) per [CODE-FIRST.md](../CODE-FIRST.md).
 
+**Chrome vs API leftover:** a manage verb works on the API but chrome still uses a leftover narrower role check (or the reverse) → one capability helper for both. When the host installs the UI pack, the Prefer grid lives in `docs/product/heuristics/mutation-chrome.md`.
+
 ## Side effects and stable identity
 
 | Prefer | Avoid |

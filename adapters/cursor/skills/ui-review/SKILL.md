@@ -1,7 +1,7 @@
 ---
 name: ui-review
 description: >-
-  Match a surface to ui-principles ranks, tensions, Moments. Canonical body: agents/skills/ui-review.md. Not a second policy tree.
+  Match a surface to ui-principles ranks, tensions, Moments, and mutation-chrome when CRUD visibility or create honesty is in play. Canonical body: agents/skills/ui-review.md. Not a second policy tree.
 ---
 
 # ui-review (Cursor adapter)

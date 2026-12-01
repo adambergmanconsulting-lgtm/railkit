@@ -7,6 +7,7 @@
 - **Conflicts:** [Ranked principles](#ranked-principles) — higher wins.
 - **Copy / labels:** [ui-naming.md](ui-naming.md).
 - **Layout / regions:** [in-page-layout.md](in-page-layout.md).
+- **CRUD / mutation chrome:** [mutation-chrome.md](mutation-chrome.md) (action × gate × surface; create session).
 - **Living tokens page (optional Rank 7 depth):** [living-design-surface.md](living-design-surface.md).
 - **Minor domains:** admin vs end-user may use separate Prefer/Avoid or Moments — not dual homes of one UX rule.
 - **Day-to-day:** [Tensions](#tensions) + [Moments](#moments) + [Ship checklist](#ship-checklist).
@@ -44,6 +45,7 @@ Moments that tilt tensions: first visit, irreversible action, error recovery, em
 3. Regions match in-page-layout (or justify exception).
 4. No silent state the user must remember.
 5. Loading preserves a steady shell where possible.
+6. Mutation chrome (if the surface mutates): illegal = absent; create entry honesty per [mutation-chrome.md](mutation-chrome.md).
 
 ## Maintaining
 

@@ -14,6 +14,7 @@ Subject sentence (`stability:` / `contract:`). One skill per turn. Same-turn mus
 2. Name the SSOT contract (single source of truth); route failing surfaces through it.
 3. Side effects: coordinator owns order; leaves trigger intent only.
 4. Clocks / versions: no silent overwrite of newer state.
+5. Chrome vs API leftover on the same manage verb: one capability helper (UI pack Prefer: `mutation-chrome.md` when present).
 
 ## Severity
 

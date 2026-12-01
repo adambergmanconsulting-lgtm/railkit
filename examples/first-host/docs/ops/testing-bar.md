@@ -31,6 +31,7 @@ Rank **2** says execution truth is code **and** a checkable trail. Without tests
 | Fail CI when tests fail — same umbrella as local | Remote-only test jobs editors cannot run |
 | Small seam test at the boundary you changed | Huge full-suite run required for a pure rename |
 | Queue harness under Rank **7** with owner + date | Claiming Rank **2** satisfied with no proof at all |
+| Capability / create-session Prefer grids: matrix + adversarial unit (see UI pack `mutation-chrome.md` when present) | Happy-path-only role screenshots for CRUD chrome |
 
 ## What to add when
 

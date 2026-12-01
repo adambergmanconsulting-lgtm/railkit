@@ -20,6 +20,7 @@ function prunePacks(host, packs, deps) {
       'docs/product/heuristics/ui-naming.md',
       'docs/product/heuristics/in-page-layout.md',
       'docs/product/heuristics/living-design-surface.md',
+      'docs/product/heuristics/mutation-chrome.md',
       'agents/skills/ui-review.md',
       '.cursor/skills/ui-review',
     ]) {
